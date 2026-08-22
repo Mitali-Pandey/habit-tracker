@@ -12,3 +12,4 @@ build/
 # OS/editor files
 .DS_Store
 *.log
+/generated/prisma
