@@ -1,6 +1,8 @@
 import pkg from '@prisma/client';
 const { PrismaClient } = pkg;
 import { PrismaPg } from '@prisma/adapter-pg';
+import { getLocalDate } from '../utils/localDay.js';
+import { calculateStreaks } from '../utils/streaks.js';
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -36,13 +38,25 @@ async function getHabits(req, res) {
       where: { ownerId: req.userId },
     });
 
-    res.status(200).json(habits);
+    const user = await prisma.user.findUnique({ where: { id: req.userId } });
+
+    // for each habit, fetch its check-ins and calculate streaks
+    const habitsWithStreaks = await Promise.all(
+      habits.map(async (habit) => {
+        const checkIns = await prisma.checkIn.findMany({ where: { habitId: habit.id } });
+        const localDates = checkIns.map(c => getLocalDate(c.utcInstant, user.timezone));
+        const streaks = calculateStreaks(localDates, user.timezone);
+
+        return { ...habit, ...streaks };
+      })
+    );
+
+    res.status(200).json(habitsWithStreaks);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Something went wrong fetching habits' });
   }
 }
-
 // delete a habit - only if it belongs to the logged-in user
 async function deleteHabit(req, res) {
   try {
