@@ -71,4 +71,29 @@ async function checkIn(req, res) {
   }
 }
 
-export { checkIn };
+// get all check-in dates for a habit (history view)
+async function getHistory(req, res) {
+  try {
+    const { habitId } = req.params;
+
+    const habit = await prisma.habit.findUnique({ where: { id: habitId } });
+    if (!habit) {
+      return res.status(404).json({ error: 'Habit not found' });
+    }
+    if (habit.ownerId !== req.userId) {
+      return res.status(403).json({ error: 'You do not own this habit' });
+    }
+
+    const checkIns = await prisma.checkIn.findMany({
+      where: { habitId },
+      orderBy: { localDate: 'desc' },
+    });
+
+    res.status(200).json(checkIns);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Something went wrong fetching history' });
+  }
+}
+
+export { checkIn, getHistory };
