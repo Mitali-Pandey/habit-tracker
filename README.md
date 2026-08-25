@@ -23,23 +23,26 @@ A full-stack habit tracker where users define habits, check in once a day, and s
 ## Project Structure
 
 habit-tracker/
-├── server/ # Express backend
-│ ├── prisma/
-│ │ └── schema.prisma # User, Habit, CheckIn models
-│ └── src/
-│ ├── controllers/ # auth, habit, check-in logic
-│ ├── middleware/ # JWT auth middleware
-│ ├── routes/ # route definitions
-│ └── utils/
-│ ├── localDay.js # UTC -> local calendar date
-│ └── streaks.js # streak calculation
-├── client/ # React frontend
-│ └── src/
-│ ├── pages/ # Login, Signup, Dashboard
-│ └── api.js # axios instance with auth interceptor
-└── docs/
-└── WALKTHROUGH.md # How local-day and streak logic works
-
+├── server/                         # Express backend
+│   ├── prisma/
+│   │   └── schema.prisma           # User, Habit, CheckIn models
+│   └── src/
+│       ├── controllers/             # auth, habit, check-in logic
+│       ├── middleware/              # JWT auth middleware
+│       ├── routes/                  # route definitions
+│       └── utils/
+│           ├── localDay.js          # UTC -> local calendar date
+│           └── streaks.js           # streak calculation
+│
+├── client/                         # React frontend
+│   └── src/
+│       ├── pages/                   # Login, Signup, Dashboard
+│       └── api.js                   # axios instance with auth interceptor
+│
+├── docs/
+│   └── WALKTHROUGH.md              # How local-day and streak logic works
+│
+└── README.md
 
 For a detailed explanation of how the local-day logic and streak calculation work, see [docs/WALKTHROUGH.md](./docs/WALKTHROUGH.md).
 
