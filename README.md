@@ -22,6 +22,7 @@ A full-stack habit tracker where users define habits, check in once a day, and s
 
 ## Project Structure
 
+```text
 habit-tracker/
 ├── server/                         # Express backend
 │   ├── prisma/
@@ -36,13 +37,12 @@ habit-tracker/
 │
 ├── client/                         # React frontend
 │   └── src/
-│       ├── pages/                   # Login, Signup, Dashboard
-│       └── api.js                   # axios instance with auth interceptor
+│       ├── pages/                  # Login, Signup, Dashboard
+│       └── api.js                  # axios instance with auth interceptor
 │
-├── docs/
-│   └── WALKTHROUGH.md              # How local-day and streak logic works
-│
-└── README.md
+└── docs/
+    └── WALKTHROUGH.md              # How local-day and streak logic works
+```
 
 For a detailed explanation of how the local-day logic and streak calculation work, see [docs/WALKTHROUGH.md](./docs/WALKTHROUGH.md).
 
